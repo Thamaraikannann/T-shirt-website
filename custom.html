@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Custom Designs - Nalla Idea</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #1e1e2f, #2a2a40);
+    color: white;
+    text-align: center;
+  }
+  nav {
+    display: flex;
+    justify-content: center;
+    padding: 15px 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 20px;
+    font-size: 18px;
+    transition: 0.3s;
+  }
+  nav a:hover { color: #ffcc70; }
+  .hero {
+    height: 30vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: url('https://images.unsplash.com/photo-1601597119174-bf3fae69b1a8') no-repeat center/cover;
+    position: relative;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    top:0; left:0; right:0; bottom:0;
+    background: rgba(0,0,0,0.6);
+  }
+  .hero h1 {
+    position: relative;
+    z-index: 1;
+    font-size: 36px;
+    color: #ffcc70;
+    margin: 0;
+  }
+  #tshirt-container { width: 400px; height: 400px; margin: 40px auto; border-radius: 15px; background: rgba(255,255,255,0.05); box-shadow: 0 8px 20px rgba(0,0,0,0.4); }
+  .color-picker {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    margin-top: 15px;
+  }
+  .btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 25px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #ffcc70, #ff9966);
+    color: black;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    text-decoration: none;
+  }
+  .btn:hover {
+    transform: scale(1.05);
+    background: linear-gradient(135deg, #ff9966, #ffcc70);
+  }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+  <a href="home.html">Home</a>
+  <a href="tshirts.html">T-Shirts</a>
+  <a href="custom.html">Custom Designs</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <h1>Custom T-Shirt Designer</h1>
+</section>
+
+<!-- 3D T-shirt Container -->
+<div id="tshirt-container"></div>
+<label for="colorPicker">Choose T-shirt Color:</label><br>
+<input type="color" id="colorPicker" class="color-picker" value="#ffffff">
+<br>
+<a href="https://wa.me/919342230603" target="_blank" class="btn">Order via WhatsApp</a>
+
+<!-- Three.js library -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.152.2/examples/js/loaders/GLTFLoader.js"></script>
+<script>
+const container = document.getElementById('tshirt-container');
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(45, container.clientWidth/container.clientHeight, 0.1, 1000);
+const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
+renderer.setSize(container.clientWidth, container.clientHeight);
+container.appendChild(renderer.domElement);
+
+// Light
+const light = new THREE.DirectionalLight(0xffffff, 1);
+light.position.set(0, 1, 2);
+scene.add(light);
+
+// Load 3D T-shirt model (GLTF/GLB format)
+// You will need a 3D model URL or local file
+const loader = new THREE.GLTFLoader();
+let tshirtMesh;
+loader.load('tshirt_model.glb', function(gltf){
+  tshirtMesh = gltf.scene;
+  scene.add(tshirtMesh);
+  tshirtMesh.rotation.y = Math.PI;
+}, undefined, function(error){ console.error(error); });
+
+// Camera position
+camera.position.z = 2;
+
+// Animation
+function animate() {
+  requestAnimationFrame(animate);
+  if(tshirtMesh) tshirtMesh.rotation.y += 0.01;
+  renderer.render(scene, camera);
+}
+animate();
+
+// Change T-shirt color
+const colorPicker = document.getElementById('colorPicker');
+colorPicker.addEventListener('input', function(){
+  if(tshirtMesh){
+    tshirtMesh.traverse((child)=>{
+      if(child.isMesh){
+        child.material.color.set(colorPicker.value);
+      }
+    });
+  }
+});
+</script>
+</body>
+</html>

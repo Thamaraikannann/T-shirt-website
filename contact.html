@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - Nalla Idea</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #1e1e2f, #2a2a40);
+      color: white;
+      text-align: center;
+    }
+
+    /* Navbar */
+    nav {
+      display: flex;
+      justify-content: center;
+      padding: 15px 0;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 20px;
+      font-size: 18px;
+      transition: 0.3s;
+    }
+    nav a:hover { color: #ffcc70; }
+
+    /* Hero Section */
+    .hero {
+      height: 30vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: url('https://images.unsplash.com/photo-1508923567004-3a6b8004f3d9') no-repeat center/cover;
+      position: relative;
+      text-align: center;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      top:0; left:0; right:0; bottom:0;
+      background: rgba(0,0,0,0.6);
+    }
+    .hero h1 {
+      position: relative;
+      z-index: 1;
+      font-size: 36px;
+      color: #ffcc70;
+      margin: 0;
+    }
+
+    /* Contact Card */
+    .card {
+      background: rgba(255,255,255,0.05);
+      display: inline-block;
+      padding: 40px 30px;
+      margin: 40px auto;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      transition: transform 0.3s, background 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      background: rgba(255,255,255,0.1);
+    }
+    .card img {
+      width: 150px;
+      border-radius: 50%;
+      margin-bottom: 15px;
+      border: 3px solid #ffcc70;
+    }
+    .card h2 { margin: 10px 0; color: #ffcc70; }
+    .card p a { color: #ffcc70; text-decoration: none; }
+    .card p a:hover { text-decoration: underline; }
+
+    /* WhatsApp Floating Button */
+    .whatsapp-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #25D366;
+      color: white;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 30px;
+      text-decoration: none;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+      z-index: 100;
+      transition: transform 0.3s;
+    }
+    .whatsapp-btn:hover { transform: scale(1.1); }
+
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="tshirts.html">T-Shirts</a>
+    <a href="custom.html">Custom Designs</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Contact Us</h1>
+  </section>
+
+  <!-- Contact Card -->
+  <div class="card">
+    <img src="owner.jpg" alt="Owner">
+    <h2>THAMARAIKANNAN G</h2>
+    <p>Follow me on Instagram: 
+      <a href="https://www.instagram.com/_xin._.romeo_?igsh=dWM3bHZpdDV6dG00" target="_blank">
+        @_xin._.romeo_
+      </a>
+    </p>
+    <p>📞 <a href="tel:+919342230603">9342230603</a></p>
+  </div>
+
+  <!-- WhatsApp Button -->
+  <a href="https://wa.me/919342230603" target="_blank" class="whatsapp-btn" title="Chat with us">&#x1F4AC;</a>
+
+</body>
+</html>
